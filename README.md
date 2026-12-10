@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Kotlin-2.1.0-blue.svg?logo=kotlin" alt="Kotlin">
   <img src="https://img.shields.io/badge/Compose-1.7.3-blue.svg?logo=jetpackcompose" alt="Compose">
   <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20macOS%20%7C%20Desktop-green.svg" alt="Platforms">
-  <img src="https://img.shields.io/badge/Maven%20Central-0.1.0-blue.svg" alt="Maven Central">
+  <img src="https://img.shields.io/badge/Maven%20Central-0.2.0-blue.svg" alt="Maven Central">
   <img src="https://img.shields.io/badge/License-Apache%202.0-orange.svg" alt="License">
 </p>
 
@@ -30,27 +30,27 @@ Both render as native Material 3 composables. No custom layout engine — Compos
 ## Modules
 
 ```
-io.github.androidpoet:nebula:0.1.0                    // JSON SDUI
-io.github.androidpoet:nebula-protocol:0.1.0            // Binary wire protocol (pure Kotlin, no Compose)
-io.github.androidpoet:nebula-protocol-creation:0.1.0   // Server-side authoring DSL
-io.github.androidpoet:nebula-protocol-player:0.1.0     // Compose renderer for binary documents
-io.github.androidpoet:nebula-genui:0.1.0               // Generative UI — render an LLM's streamed component tree live
+io.github.androidpoet:nebula:0.2.0                    // JSON SDUI
+io.github.androidpoet:nebula-protocol:0.2.0            // Binary wire protocol (pure Kotlin, no Compose)
+io.github.androidpoet:nebula-protocol-creation:0.2.0   // Server-side authoring DSL
+io.github.androidpoet:nebula-protocol-player:0.2.0     // Compose renderer for binary documents
+io.github.androidpoet:nebula-genui:0.2.0               // Generative UI — render an LLM's streamed component tree live
 ```
 
 Pick only what you need:
 
 ```kotlin
 // Client app — render binary documents from your server
-implementation("io.github.androidpoet:nebula-protocol-player:0.1.0")
+implementation("io.github.androidpoet:nebula-protocol-player:0.2.0")
 
 // Server/backend — create binary documents (no Compose dependency)
-implementation("io.github.androidpoet:nebula-protocol-creation:0.1.0")
+implementation("io.github.androidpoet:nebula-protocol-creation:0.2.0")
 
 // JSON SDUI path
-implementation("io.github.androidpoet:nebula:0.1.0")
+implementation("io.github.androidpoet:nebula:0.2.0")
 
 // Custom tooling — direct wire buffer access
-implementation("io.github.androidpoet:nebula-protocol:0.1.0")
+implementation("io.github.androidpoet:nebula-protocol:0.2.0")
 ```
 
 ---
@@ -61,7 +61,7 @@ implementation("io.github.androidpoet:nebula-protocol:0.1.0")
 assembles itself as JSON arrives — no waiting for the full response.
 
 ```kotlin
-implementation("io.github.androidpoet:nebula-genui:0.1.0")
+implementation("io.github.androidpoet:nebula-genui:0.2.0")
 ```
 
 Nebula stays model-agnostic — bring your own client and adapt its token stream
@@ -109,7 +109,7 @@ A compact binary format modeled after [AndroidX Compose Remote](https://android.
 
 ```kotlin
 // build.gradle.kts
-implementation("io.github.androidpoet:nebula-protocol-creation:0.1.0")
+implementation("io.github.androidpoet:nebula-protocol-creation:0.2.0")
 ```
 
 **Kotlin DSL:**
@@ -178,7 +178,7 @@ val bytes = remoteDocument(400f, 400f) {
 
 ```kotlin
 // build.gradle.kts
-implementation("io.github.androidpoet:nebula-protocol-player:0.1.0")
+implementation("io.github.androidpoet:nebula-protocol-player:0.2.0")
 ```
 
 ```kotlin
@@ -253,7 +253,7 @@ The backend defines the entire UI as a JSON component tree. Nebula walks the tre
 
 ```kotlin
 // build.gradle.kts
-implementation("io.github.androidpoet:nebula:0.1.0")
+implementation("io.github.androidpoet:nebula:0.2.0")
 ```
 
 ### Render JSON as Native UI
