@@ -10,7 +10,7 @@ plugins {
 mavenPublishing {
   publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
   signAllPublications()
-  coordinates("io.github.androidpoet", "nebula-protocol-player", "0.1.0")
+  coordinates("io.github.androidpoet", "nebula-protocol-player", "0.2.0")
 
   pom {
     name.set("Nebula Protocol Player")
