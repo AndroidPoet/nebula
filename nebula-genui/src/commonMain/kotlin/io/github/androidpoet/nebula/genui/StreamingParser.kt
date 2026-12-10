@@ -2,8 +2,10 @@ package io.github.androidpoet.nebula.genui
 
 import io.github.androidpoet.nebula.NebulaJson
 import io.github.androidpoet.nebula.components.NebulaComponent
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 
 /**
  * Turns a stream of raw JSON tokens into a stream of progressively-complete
@@ -12,7 +14,7 @@ import kotlinx.coroutines.flow.flow
  * Each incoming token is appended to a buffer, the buffer is repaired into the
  * largest valid JSON so far (see [repairToValidJson]) and decoded. A new tree is
  * emitted only when it differs from the previous one, so recomposition downstream
- * stays cheap.
+ * stays cheap. Repairing and decoding run on [Dispatchers.Default], off the UI thread.
  */
 public fun Flow<String>.asNebulaTree(): Flow<NebulaComponent> = flow {
   val buffer = StringBuilder()
@@ -26,7 +28,7 @@ public fun Flow<String>.asNebulaTree(): Flow<NebulaComponent> = flow {
       emit(tree)
     }
   }
-}
+}.flowOn(Dispatchers.Default)
 
 /**
  * Parses a single, possibly-incomplete JSON buffer into a [NebulaComponent], or

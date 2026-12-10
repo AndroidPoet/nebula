@@ -83,9 +83,10 @@ fun Screen(ask: String) {
 }
 ```
 
-`NebulaPrompt.system()` auto-generates the system prompt from the component
-catalog, so the model only ever emits components the renderer understands — the
-prompt and the renderer can never drift.
+`NebulaPrompt.system()` builds the system prompt from the component catalog, so
+the model only emits components, fields and enum values the renderer understands.
+A test decodes a sample of every catalog entry, so the prompt can't drift from
+the renderer unnoticed.
 
 Already have a token flow? Render it directly:
 

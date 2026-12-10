@@ -3,8 +3,9 @@ package io.github.androidpoet.nebula.genui
 /**
  * Generates the system prompt that teaches a model to emit a Nebula component tree.
  *
- * The catalog below mirrors the `type` discriminators and fields of
- * `NebulaComponent` and `NebulaAction`, so the prompt and the renderer never drift.
+ * The catalog below is written by hand against the `type` discriminators, fields and
+ * enum serial names of `NebulaComponent` and `NebulaAction`; `NebulaPromptTest` decodes
+ * a sample of every entry so a renamed field or enum value fails the build.
  */
 public object NebulaPrompt {
 
@@ -13,23 +14,23 @@ public object NebulaPrompt {
 
   /** Every component `type` the renderer understands, with its shape. */
   public val components: List<Entry> = listOf(
-    Entry("column", "{ children: Component[], spacing: Float, horizontalAlignment: Start|CenterHorizontally|End, verticalArrangement: Top|Center|Bottom|SpaceBetween|SpaceAround|SpaceEvenly }"),
-    Entry("row", "{ children: Component[], spacing: Float, verticalAlignment: Top|CenterVertically|Bottom, horizontalArrangement: Start|Center|End|SpaceBetween|SpaceAround|SpaceEvenly }"),
-    Entry("box", "{ children: Component[], contentAlignment: TopStart|Center|BottomEnd|... }"),
+    Entry("column", "{ children: Component[], spacing: Float, horizontalAlignment: start|center|end, verticalArrangement: top|center|bottom|space_between|space_around|space_evenly }"),
+    Entry("row", "{ children: Component[], spacing: Float, verticalAlignment: top|center|bottom, horizontalArrangement: start|center|end|space_between|space_around|space_evenly }"),
+    Entry("box", "{ children: Component[], contentAlignment: top_start|top_center|top_end|center_start|center|center_end|bottom_start|bottom_center|bottom_end }"),
     Entry("lazy_column", "{ children: Component[], spacing: Float }"),
     Entry("lazy_row", "{ children: Component[], spacing: Float }"),
     Entry("flow_row", "{ children: Component[], horizontalSpacing: Float, verticalSpacing: Float }"),
     Entry("flow_column", "{ children: Component[], horizontalSpacing: Float, verticalSpacing: Float }"),
     Entry("spacer", "{ modifier: { width?, height? } }"),
-    Entry("text", "{ content: String, style: { fontSize, fontWeight, color, textAlign }, maxLines: Int, overflow: Clip|Ellipsis|Visible }"),
-    Entry("image", "{ url: String, contentDescription: String, contentScale: Fit|Crop|FillBounds|... }"),
+    Entry("text", "{ content: String, style: { fontSize: Float, fontWeight: thin|light|normal|medium|semi_bold|bold|extra_bold|black, color: String, textAlign: start|center|end }, maxLines: Int, overflow: clip|ellipsis|visible }"),
+    Entry("image", "{ url: String, contentDescription: String, contentScale: fit|fill|crop|inside|none }"),
     Entry("icon", "{ name: String, tint: String, size: Float }"),
     Entry("divider", "{ thickness: Float, color: String }"),
-    Entry("progress_indicator", "{ type: Circular|Linear, progress: Float? }"),
+    Entry("progress_indicator", "{ progress: Float?, color: String }"),
     Entry("badge", "{ label: String, color: String, child: Component? }"),
-    Entry("button", "{ text: String, style: Filled|Outlined|Text|Elevated|Tonal, action: Action, child: Component? }"),
+    Entry("button", "{ text: String, style: filled|outlined|text|elevated|tonal, action: Action, child: Component? }"),
     Entry("icon_button", "{ icon: String, tint: String, action: Action }"),
-    Entry("text_field", "{ value: String, label: String, placeholder: String, variableKey: String, keyboardType: Text|Number|Email|Password, singleLine: Boolean }"),
+    Entry("text_field", "{ value: String, label: String, placeholder: String, variableKey: String, keyboardType: text|number|email|phone|password, singleLine: Boolean }"),
     Entry("checkbox", "{ checked: Boolean, label: String, variableKey: String }"),
     Entry("switch", "{ checked: Boolean, label: String, variableKey: String }"),
     Entry("slider", "{ value: Float, min: Float, max: Float, steps: Int, variableKey: String }"),
@@ -60,7 +61,9 @@ public object NebulaPrompt {
     appendLine("Every node has a \"type\" field. Colors are \"#RRGGBB\" or \"#AARRGGBB\". Omit any field to use its default.")
     appendLine()
     appendLine("Every node also accepts an optional \"modifier\":")
-    appendLine("  { width, height, fillMaxWidth, fillMaxHeight, padding, paddingHorizontal, paddingVertical, background, cornerRadius, weight, alpha }")
+    appendLine("  { width: Float, height: Float, fillMaxWidth: Boolean, fillMaxHeight: Boolean, fillMaxSize: Boolean, weight: Float, alpha: Float,")
+    appendLine("    padding: { all, horizontal, vertical, start, end, top, bottom }, background: String,")
+    appendLine("    shape: { type: rectangle|rounded|circle, cornerRadius: Float }, border: { width: Float, color: String } }")
     appendLine()
     appendLine("Components:")
     components.forEach { appendLine("  \"${it.type}\": ${it.signature}") }
