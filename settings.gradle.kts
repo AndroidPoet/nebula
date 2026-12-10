@@ -17,6 +17,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "Nebula"
 include(":nebula-core")
+include(":nebula-genui")
 include(":nebula-protocol")
 include(":nebula-protocol-creation")
 include(":nebula-protocol-player")

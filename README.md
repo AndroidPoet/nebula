@@ -34,6 +34,7 @@ io.github.androidpoet:nebula:0.1.0                    // JSON SDUI
 io.github.androidpoet:nebula-protocol:0.1.0            // Binary wire protocol (pure Kotlin, no Compose)
 io.github.androidpoet:nebula-protocol-creation:0.1.0   // Server-side authoring DSL
 io.github.androidpoet:nebula-protocol-player:0.1.0     // Compose renderer for binary documents
+io.github.androidpoet:nebula-genui:0.1.0               // Generative UI — render an LLM's streamed component tree live
 ```
 
 Pick only what you need:
@@ -51,6 +52,52 @@ implementation("io.github.androidpoet:nebula:0.1.0")
 // Custom tooling — direct wire buffer access
 implementation("io.github.androidpoet:nebula-protocol:0.1.0")
 ```
+
+---
+
+## Generative UI (Streaming)
+
+`nebula-genui` renders a UI that an LLM streams back token by token. The screen
+assembles itself as JSON arrives — no waiting for the full response.
+
+```kotlin
+implementation("io.github.androidpoet:nebula-genui:0.1.0")
+```
+
+Nebula stays model-agnostic — bring your own client and adapt its token stream
+into a `Flow<String>`:
+
+```kotlin
+val source = NebulaUiSource { system, user ->
+  myLlmClient.streamChat(system, user)   // -> Flow<String> of raw JSON fragments
+}
+
+@Composable
+fun Screen(ask: String) {
+  NebulaStream(
+    source = source,
+    userMessage = ask,
+    extraInstructions = "Use a scaffold with a top app bar. Brand color #6750A4.",
+    onAction = { action -> handle(action) },
+  )
+}
+```
+
+`NebulaPrompt.system()` builds the system prompt from the component catalog, so
+the model only emits components, fields and enum values the renderer understands.
+A test decodes a sample of every catalog entry, so the prompt can't drift from
+the renderer unnoticed.
+
+Already have a token flow? Render it directly:
+
+```kotlin
+NebulaStream(tokens = myTokenFlow, onAction = { /* ... */ })
+```
+
+Under the hood, each token is buffered and repaired into the largest valid JSON
+so far (`repairToValidJson`), decoded into a `NebulaComponent`, and rendered.
+A new tree is emitted only when it changes, so recomposition stays cheap. For
+testing and previews without a network, use `MockNebulaUiSource(json)`.
 
 ---
 

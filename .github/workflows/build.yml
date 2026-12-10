@@ -24,3 +24,6 @@ jobs:
 
       - name: Build Android
         run: ./gradlew :nebula-core:compileReleaseKotlinAndroid
+
+      - name: Test GenUI
+        run: ./gradlew :nebula-genui:desktopTest
